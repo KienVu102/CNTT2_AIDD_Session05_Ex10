@@ -260,3 +260,20 @@ select {
 .room-book-btn {
   width: 100%;
 }
+
+.booking-search {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+.booking-search-label {
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+}
+
+.booking-search-input {
+  margin-top: 0;
+}

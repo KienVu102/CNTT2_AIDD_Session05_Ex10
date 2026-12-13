@@ -12,6 +12,7 @@ export default function MyBookings({onBookRoom}) {
   const [editStartTime, setEditStartTime] = useState('');
   const [editEndTime, setEditEndTime] = useState('');
   const [editError, setEditError] = useState('');
+  const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {
     let active = true;
@@ -107,6 +108,11 @@ export default function MyBookings({onBookRoom}) {
     return <p className="status-text">Đang tải lịch đặt phòng...</p>;
   }
 
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const filteredBookings = normalizedQuery
+    ? bookings.filter((booking) => booking.title.toLowerCase().includes(normalizedQuery))
+    : bookings;
+
   return (
     <section className="my-bookings">
       {error && <p className="error-text">{error}</p>}
@@ -118,8 +124,27 @@ export default function MyBookings({onBookRoom}) {
           </button>
         </div>
       ) : (
-        <div className="booking-list">
-          {bookings.map((booking) => {
+        <>
+          <div className="booking-search">
+            <label className="booking-search-label" htmlFor="booking-search-input">
+              Tìm theo nội dung
+            </label>
+            <input
+              id="booking-search-input"
+              type="search"
+              className="booking-search-input"
+              placeholder="Nhập nội dung cuộc họp..."
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
+            />
+          </div>
+          {filteredBookings.length === 0 ? (
+            <div className="empty-state">
+              <p>Không tìm thấy lịch phù hợp</p>
+            </div>
+          ) : (
+            <div className="booking-list">
+              {filteredBookings.map((booking) => {
             const isEditing = editingId === booking.id;
             const isConfirming = confirmingId === booking.id;
 
@@ -218,7 +243,9 @@ export default function MyBookings({onBookRoom}) {
               </article>
             );
           })}
-        </div>
+            </div>
+          )}
+        </>
       )}
     </section>
   );
